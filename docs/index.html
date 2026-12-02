@@ -180,6 +180,7 @@
             <button type="button" data-os="windows" aria-pressed="false">Windows</button>
             <button type="button" data-os="mac" aria-pressed="false">Mac (Apple Silicon)</button>
             <button type="button" data-os="macintel" aria-pressed="false">Mac (Intel)</button>
+            <button type="button" data-os="linux" aria-pressed="false">Linux</button>
             <button type="button" data-os="android" aria-pressed="false">Android</button>
           </div>
         </div>
@@ -386,14 +387,17 @@
   var RELEASES = 'https://github.com/Lojocats/Mailer-releases/releases';
   var API = 'https://api.github.com/repos/Lojocats/Mailer-releases/releases/latest';
   var NB = ' '; // narrow no-break space (French typography)
-  var OS_NAMES = { windows: 'Windows', mac: 'Mac (Apple Silicon)', macintel: 'Mac (Intel)', android: 'Android' };
+  var OS_NAMES = { windows: 'Windows', mac: 'Mac (Apple Silicon)', macintel: 'Mac (Intel)', linux: 'Linux', android: 'Android' };
   // Order matters: the first pattern with a match wins. Signature and updater files never match.
   var PATTERNS = {
     windows: [/-setup\.exe$/i, /\.msi$/i],
     mac: [/_aarch64\.dmg$/i],
     macintel: [/_x64\.dmg$/i],
+    linux: [/\.AppImage$/i],
     android: [/\.apk$/i]
   };
+  // Linux: the button gets the AppImage (any distribution); the note links the two packages.
+  var LINUX_PACKAGES = { deb: [/_amd64\.deb$/i], rpm: [/\.x86_64\.rpm$/i] };
   var T = {
     en: {
       dl: 'Download for {os}', na: '{os} — coming soon',
@@ -402,6 +406,7 @@
       version: 'Version {v}', notes: 'Release notes', pick: 'Other platforms:', soon: 'soon',
       mobile: 'Mailer is not available for iPhone or iPad. Choose the system of your computer.',
       android: 'For Android 7 or later on a 64-bit phone. The first time, Android asks you to allow installing apps from your browser; later updates install from inside Mailer.',
+      linux: ['For 64-bit PCs with Ubuntu 22.04, Debian 12, Fedora 36 or later. Make the AppImage executable (Properties > Permissions, or chmod +x), then open it. Prefer a package? The ', '.deb', ' (Debian, Ubuntu, Mint) or the ', '.rpm', ' (Fedora, openSUSE). Passwords are kept in GNOME Keyring or KWallet.'],
       alt: 'Mailer showing a unified inbox with categories and folders on the left, a message list in the middle and an open message on the right (demo data).',
       title: 'Mailer – a fast desktop email client',
       desc: 'Mailer is a fast desktop email client: all your accounts in one inbox, your mail kept on your own computer. No account, no analytics.',
@@ -414,6 +419,7 @@
       version: 'Version {v}', notes: 'Notes de version', pick: 'Autres systèmes' + NB + ':', soon: 'bientôt',
       mobile: 'Mailer n’est pas disponible pour iPhone ou iPad. Choisissez le système de votre ordinateur.',
       android: 'Pour Android 7 ou plus sur un téléphone 64 bits. La première fois, Android vous demande d’autoriser l’installation d’applications depuis votre navigateur' + NB + '; les mises à jour suivantes s’installent depuis Mailer.',
+      linux: ['Pour PC 64 bits avec Ubuntu 22.04, Debian 12, Fedora 36 ou plus récent. Rendez l’AppImage exécutable (Propriétés > Permissions, ou chmod +x), puis ouvrez-la. Vous préférez un paquet' + NB + '? Le ', '.deb', ' (Debian, Ubuntu, Mint) ou le ', '.rpm', ' (Fedora, openSUSE). Les mots de passe sont conservés dans le trousseau GNOME ou KWallet.'],
       alt: 'Mailer affichant une boîte de réception unifiée avec les catégories et dossiers à gauche, la liste des messages au centre et un message ouvert à droite (données de démonstration).',
       title: 'Mailer – un client de messagerie rapide pour ordinateur',
       desc: 'Mailer est un client de messagerie rapide pour ordinateur : tous vos comptes dans une seule boîte, votre courrier reste sur votre ordinateur. Pas de compte, pas de statistiques.',
@@ -438,17 +444,36 @@
     if (/Android/i.test(p) || /Android/i.test(navigator.userAgent || '')) return 'android';
     // Browsers don't tell Apple Silicon from Intel reliably: most Macs sold since 2020 are Apple Silicon.
     if (/Mac/i.test(p)) return 'mac';
+    // Desktop Linux (Chromebooks report CrOS and keep the default).
+    if (/Linux|X11/i.test(p) && !/CrOS/i.test(navigator.userAgent || '')) return 'linux';
     return 'windows';
   }
-  function findAsset(release, os) {
+  function findAsset(release, os, patterns) {
     var assets = (release && release.assets) || [];
-    var pats = PATTERNS[os];
+    var pats = (patterns || PATTERNS)[os];
     for (var i = 0; i < pats.length; i++) {
       for (var j = 0; j < assets.length; j++) {
         if (pats[i].test(assets[j].name)) return assets[j];
       }
     }
     return null;
+  }
+
+  // [text, deb label, text, rpm label, text]: each label becomes a download link when the release has that package.
+  function linuxNote(note, parts, release) {
+    for (var i = 0; i < parts.length; i++) {
+      var pkg = i === 1 ? 'deb' : i === 3 ? 'rpm' : null;
+      var asset = pkg && release ? findAsset(release, pkg, LINUX_PACKAGES) : null;
+      if (asset) {
+        var a = document.createElement('a');
+        a.href = asset.browser_download_url;
+        a.setAttribute('download', '');
+        a.textContent = parts[i];
+        note.appendChild(a);
+      } else {
+        note.appendChild(document.createTextNode(parts[i]));
+      }
+    }
   }
 
   var state = { lang: detectLang(), os: detectOS(), release: null, mobile: isMobile() };
@@ -486,6 +511,7 @@
       if (asset) dl.setAttribute('download', '');
       label.textContent = fmt(t.dl, { os: osName });
       if (state.os === 'android') note.textContent = t.android;
+      else if (state.os === 'linux') linuxNote(note, t.linux, release);
       else if (state.mobile) note.textContent = t.mobile;
       else if (state.os === 'mac' || state.os === 'macintel') note.textContent = t.mac;
     }

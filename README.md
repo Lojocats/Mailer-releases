@@ -4,7 +4,7 @@ A fast desktop email client. All your accounts in one inbox, with your mail kept
 
 ![Mailer showing a unified inbox with categories and folders, a message list and an open message (demo data)](docs/images/app-light.png)
 
-**[Download the latest release](https://github.com/Lojocats/Mailer-releases/releases/latest)** (Windows: file ending in `-setup.exe`; Mac: `.dmg`, `aarch64` for Apple Silicon or `x64` for Intel; Android: `.apk`) · **[Website](https://lojocats.github.io/Mailer-releases/)**
+**[Download the latest release](https://github.com/Lojocats/Mailer-releases/releases/latest)** (Windows: file ending in `-setup.exe`; Mac: `.dmg`, `aarch64` for Apple Silicon or `x64` for Intel; Linux: `.AppImage`, `.deb` or `.rpm`; Android: `.apk`) · **[Website](https://lojocats.github.io/Mailer-releases/)**
 
 This repository hosts the installers, the auto-update files and the website of Mailer. The source code is private.
 
@@ -24,12 +24,13 @@ This repository hosts the installers, the auto-update files and the website of M
 | --- | --- |
 | Windows | Available |
 | macOS (Apple Silicon and Intel) | Available. Not notarised: the first time, right-click Mailer in Applications and choose Open |
+| Linux (64-bit) | Available: AppImage (any distribution), .deb (Debian, Ubuntu, Mint) and .rpm (Fedora, openSUSE), for Ubuntu 22.04, Debian 12, Fedora 36 or later. Passwords are kept in GNOME Keyring or KWallet |
 | Android | Available, for Android 7 or later on a 64-bit phone. The first time, allow installing apps from your browser; later updates install from inside Mailer |
 
 ## Help and privacy
 
 - [Help](https://lojocats.github.io/Mailer-releases/help.html): connect Infomaniak, Google, iCloud, Fastmail and other providers, including calendars and contacts, and fix common problems.
-- [Privacy policy](https://lojocats.github.io/Mailer-releases/privacy.html): no Mailer server, no account, no analytics. Passwords stay in the Windows Credential Manager or the macOS Keychain.
+- [Privacy policy](https://lojocats.github.io/Mailer-releases/privacy.html): no Mailer server, no account, no analytics. Passwords stay in the Windows Credential Manager, the macOS Keychain, or GNOME Keyring / KWallet on Linux.
 - Questions or problems: [open an issue](https://github.com/Lojocats/Mailer-releases/issues).
 
 ## Licence
@@ -42,7 +43,7 @@ Mailer is free to use, but it is not open source: you may not redistribute, modi
 
 Un client de messagerie rapide pour votre ordinateur. Tous vos comptes dans une seule boîte de réception, et votre courrier reste sur votre ordinateur.
 
-**[Télécharger la dernière version](https://github.com/Lojocats/Mailer-releases/releases/latest)** (Windows&#8239;: fichier se terminant par `-setup.exe`&#8239;; Mac&#8239;: `.dmg`, `aarch64` pour Apple Silicon ou `x64` pour Intel&#8239;; Android&#8239;: `.apk`) · **[Site web](https://lojocats.github.io/Mailer-releases/)**
+**[Télécharger la dernière version](https://github.com/Lojocats/Mailer-releases/releases/latest)** (Windows&#8239;: fichier se terminant par `-setup.exe`&#8239;; Mac&#8239;: `.dmg`, `aarch64` pour Apple Silicon ou `x64` pour Intel&#8239;; Linux&#8239;: `.AppImage`, `.deb` ou `.rpm`&#8239;; Android&#8239;: `.apk`) · **[Site web](https://lojocats.github.io/Mailer-releases/)**
 
 Ce dépôt héberge les installateurs, les fichiers de mise à jour automatique et le site de Mailer. Le code source est privé.
 
@@ -62,12 +63,13 @@ Ce dépôt héberge les installateurs, les fichiers de mise à jour automatique 
 | --- | --- |
 | Windows | Disponible |
 | macOS (Apple Silicon et Intel) | Disponible. Non notarié&#8239;: la première fois, clic droit sur Mailer dans Applications, puis Ouvrir |
+| Linux (64 bits) | Disponible&#8239;: AppImage (toutes distributions), .deb (Debian, Ubuntu, Mint) et .rpm (Fedora, openSUSE), pour Ubuntu 22.04, Debian 12, Fedora 36 ou plus récent. Les mots de passe sont conservés dans le trousseau GNOME ou KWallet |
 | Android | Disponible, pour Android 7 ou plus sur un téléphone 64 bits. La première fois, autorisez l’installation d’applications depuis votre navigateur&#8239;; les mises à jour suivantes s’installent depuis Mailer |
 
 ### Aide et confidentialité
 
 - [Aide](https://lojocats.github.io/Mailer-releases/help.html)&#8239;: connecter Infomaniak, Google, iCloud, Fastmail et d’autres fournisseurs, calendriers et contacts compris, et résoudre les problèmes courants.
-- [Règles de confidentialité](https://lojocats.github.io/Mailer-releases/privacy.html#fr)&#8239;: pas de serveur Mailer, pas de compte, pas de statistiques. Les mots de passe restent dans le Gestionnaire d’identification de Windows ou le trousseau de macOS.
+- [Règles de confidentialité](https://lojocats.github.io/Mailer-releases/privacy.html#fr)&#8239;: pas de serveur Mailer, pas de compte, pas de statistiques. Les mots de passe restent dans le Gestionnaire d’identification de Windows, le trousseau de macOS, ou le trousseau GNOME / KWallet sous Linux.
 - Questions ou problèmes&#8239;: [ouvrez un ticket](https://github.com/Lojocats/Mailer-releases/issues).
 
 ### Licence

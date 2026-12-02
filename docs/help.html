@@ -203,6 +203,7 @@
             <ul>
               <li><strong>Windows:</strong> the file ending in <code>-setup.exe</code>. Run it.</li>
               <li><strong>Mac:</strong> the <code>.dmg</code> for your Mac: <code>aarch64</code> for Apple Silicon (M1 and later), <code>x64</code> for Intel. Open it and drag Mailer to Applications. Mailer is not notarised by Apple, so the first time, right-click Mailer in Applications and choose <strong>Open</strong>, then <strong>Open</strong> again (or, in Terminal: <code>xattr -cr /Applications/Mailer.app</code>).</li>
+              <li><strong>Linux</strong> (64-bit, Ubuntu 22.04, Debian 12, Fedora 36 or later): the <code>.AppImage</code> runs on any of them: make it executable (<code>chmod +x</code>), then open it. Or install the <code>.deb</code> (Debian, Ubuntu, Mint: <code>sudo apt install ./Mailer_*.deb</code>) or the <code>.rpm</code> (Fedora, openSUSE: <code>sudo dnf install ./Mailer-*.rpm</code>). Mailer keeps passwords in GNOME Keyring or KWallet, which must be installed.</li>
             </ul></li>
           <li>On first launch, add an account. For Gmail, choose <strong>Sign in with Google</strong> (recommended). For anything else, enter your email address and password, or an app password if your provider requires one.</li>
           <li>Mailer finds the server settings for well-known providers. For other providers, see <a href="#other">Other providers</a>.</li>
@@ -215,6 +216,7 @@
             <ul>
               <li><strong>Windows&#8239;:</strong> le fichier se terminant par <code>-setup.exe</code>. Lancez-le.</li>
               <li><strong>Mac&#8239;:</strong> le fichier <code>.dmg</code> de votre Mac&#8239;: <code>aarch64</code> pour Apple Silicon (M1 et suivants), <code>x64</code> pour Intel. Ouvrez-le et glissez Mailer dans Applications. Mailer n’est pas notarié par Apple&#8239;: la première fois, faites un clic droit sur Mailer dans Applications, choisissez <strong>Ouvrir</strong>, puis <strong>Ouvrir</strong> à nouveau (ou, dans le Terminal&#8239;: <code>xattr -cr /Applications/Mailer.app</code>).</li>
+              <li><strong>Linux</strong> (64 bits, Ubuntu 22.04, Debian 12, Fedora 36 ou plus récent)&#8239;: l’<code>.AppImage</code> fonctionne sur chacun d’eux&#8239;: rendez-la exécutable (<code>chmod +x</code>), puis ouvrez-la. Ou installez le <code>.deb</code> (Debian, Ubuntu, Mint&#8239;: <code>sudo apt install ./Mailer_*.deb</code>) ou le <code>.rpm</code> (Fedora, openSUSE&#8239;: <code>sudo dnf install ./Mailer-*.rpm</code>). Mailer garde les mots de passe dans le trousseau GNOME ou KWallet, qui doit être installé.</li>
             </ul></li>
           <li>Au premier lancement, ajoutez un compte. Pour Gmail, choisissez <strong>Se connecter avec Google</strong> (recommandé). Pour les autres, saisissez votre adresse e-mail et votre mot de passe, ou un mot de passe d’application si votre fournisseur l’exige.</li>
           <li>Mailer retrouve les paramètres des serveurs des fournisseurs courants. Pour les autres, voir <a href="#other">Autres fournisseurs</a>.</li>
@@ -410,8 +412,8 @@
     <section id="privacy" aria-labelledby="privacy-h">
       <div class="panel">
         <h2 id="privacy-h"><span lang="en">Privacy</span><span lang="fr">Confidentialité</span></h2>
-        <p lang="en">Your passwords stay in the Windows Credential Manager or the macOS Keychain. Mailer talks directly to your provider, with no Mailer server in between. Read the <a href="privacy.html">privacy policy</a>.</p>
-        <p lang="fr">Vos mots de passe restent dans le Gestionnaire d’identification de Windows ou le trousseau de macOS. Mailer communique directement avec votre fournisseur, sans serveur Mailer entre les deux. Lire les <a href="privacy.html#fr">règles de confidentialité</a>.</p>
+        <p lang="en">Your passwords stay in the Windows Credential Manager, the macOS Keychain, or GNOME Keyring / KWallet on Linux. Mailer talks directly to your provider, with no Mailer server in between. Read the <a href="privacy.html">privacy policy</a>.</p>
+        <p lang="fr">Vos mots de passe restent dans le Gestionnaire d’identification de Windows, le trousseau de macOS, ou le trousseau GNOME / KWallet sous Linux. Mailer communique directement avec votre fournisseur, sans serveur Mailer entre les deux. Lire les <a href="privacy.html#fr">règles de confidentialité</a>.</p>
       </div>
     </section>
   </div>
