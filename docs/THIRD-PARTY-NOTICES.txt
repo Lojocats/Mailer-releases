@@ -474,7 +474,7 @@ dom_query 0.28.0
   Licence: MIT
   Website: https://github.com/niklak/dom_query
 
-dompurify 3.4.17
+dompurify 3.5.1
   Licence: (MPL-2.0 OR Apache-2.0) (used under Apache-2.0)
   Website: https://github.com/cure53/DOMPurify
 
@@ -1599,7 +1599,7 @@ serde_derive_internals 0.29.1
   Licence: MIT OR Apache-2.0 (used under MIT)
   Website: https://github.com/serde-rs/serde
 
-serde_json 1.0.154
+serde_json 1.0.157
   Licence: MIT OR Apache-2.0 (used under MIT)
   Website: https://github.com/serde-rs/json
 
@@ -3326,7 +3326,7 @@ Used by:
   serde_core 1.0.229
   serde_derive 1.0.229
   serde_derive_internals 0.29.1
-  serde_json 1.0.154
+  serde_json 1.0.157
   serde_repr 0.1.21
   servo_arc 0.5.0
   servo_arc 0.4.3
@@ -3816,7 +3816,7 @@ Used by:
   serde_core 1.0.229
   serde_derive 1.0.229
   serde_derive_internals 0.29.1
-  serde_json 1.0.154
+  serde_json 1.0.157
   serde_repr 0.1.21
   syn 3.0.10
   syn 2.0.119
@@ -7124,7 +7124,7 @@ Used by:
   cssparser 0.38.0
   cssparser 0.37.0
   cssparser-macros 0.7.1
-  dompurify 3.4.17
+  dompurify 3.5.1
   selectors 0.41.0
   selectors 0.38.0
 
@@ -8432,7 +8432,7 @@ developed by Chen Jiaju, licensed under the MIT License and the Apache License 2
 
 --- Licence text 86 ---
 Used by:
-  dompurify 3.4.17
+  dompurify 3.5.1
   email-encoding 0.4.3
   embed_plist 1.2.2
   encoding_rs 0.8.44
