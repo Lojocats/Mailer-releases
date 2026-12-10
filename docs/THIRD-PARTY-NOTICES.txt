@@ -499,7 +499,7 @@ dyn-clone 1.0.20
   Licence: MIT OR Apache-2.0 (used under MIT)
   Website: https://github.com/dtolnay/dyn-clone
 
-email-encoding 0.4.3
+email-encoding 0.4.4
   Licence: MIT OR Apache-2.0 (used under MIT)
   Website: https://github.com/lettre/email-encoding
 
@@ -964,7 +964,7 @@ keyring 3.6.3
   Licence: MIT OR Apache-2.0 (used under MIT)
   Website: https://github.com/hwchen/keyring-rs
 
-lettre 0.11.24
+lettre 0.11.26
   Licence: MIT
   Website: https://github.com/lettre/lettre
 
@@ -2159,6 +2159,10 @@ windows-sys 0.60.2
   Licence: MIT OR Apache-2.0 (used under MIT)
   Website: https://github.com/microsoft/windows-rs
 
+windows-sys 0.59.0
+  Licence: MIT OR Apache-2.0 (used under MIT)
+  Website: https://github.com/microsoft/windows-rs
+
 windows-sys 0.52.0
   Licence: MIT OR Apache-2.0 (used under MIT)
   Website: https://github.com/microsoft/windows-rs
@@ -2732,6 +2736,7 @@ Used by:
   windows-strings 0.5.1
   windows-sys 0.61.2
   windows-sys 0.60.2
+  windows-sys 0.59.0
   windows-sys 0.52.0
   windows-sys 0.45.0
   windows-targets 0.53.5
@@ -8433,7 +8438,7 @@ developed by Chen Jiaju, licensed under the MIT License and the Apache License 2
 --- Licence text 86 ---
 Used by:
   dompurify 3.5.1
-  email-encoding 0.4.3
+  email-encoding 0.4.4
   embed_plist 1.2.2
   encoding_rs 0.8.44
   multiversion_no_op 1.0.0
@@ -9086,7 +9091,7 @@ Exhibit B - "Incompatible With Secondary Licenses" Notice
 
 --- Licence text 89 ---
 Used by:
-  email-encoding 0.4.3
+  email-encoding 0.4.4
 
 MIT License
 
@@ -12377,7 +12382,7 @@ DEALINGS IN THE SOFTWARE.
 
 --- Licence text 157 ---
 Used by:
-  lettre 0.11.24
+  lettre 0.11.26
 
 Copyright (c) 2014-2024 Alexis Mousset <contact@amousset.me>
 Copyright (c) 2019-2025 Paolo Barbolini <paolo@paolo565.org>
@@ -19976,6 +19981,7 @@ Used by:
   windows-strings 0.5.1
   windows-sys 0.61.2
   windows-sys 0.60.2
+  windows-sys 0.59.0
   windows-sys 0.52.0
   windows-sys 0.45.0
   windows-targets 0.53.5
